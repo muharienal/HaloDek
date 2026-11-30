@@ -1,10 +1,6 @@
 # HaloDek
 
-Aplikasi pelaporan kendala PT Petrokopindo Cipta Selaras. Laravel 10, tanpa npm/Node.
-
-## Kebutuhan
-
-- [Laragon Full](https://laragon.org/download/) (PHP 8.1+, MySQL/MariaDB, Composer)
+Aplikasi pelaporan kendala PT Petrokopindo Cipta Selaras.
 
 ## Instalasi
 
