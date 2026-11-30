@@ -55,8 +55,3 @@ php artisan optimize:clear
 ## WhatsApp (opsional)
 
 Atur di **Administrasi → WhatsApp** (token Fonnte, siapa menerima apa). Tidak perlu mengubah `.env`.
-## Server sungguhan
-
-`.env`: `APP_ENV=production`, `APP_DEBUG=false`. Jangan commit `.env` dan jangan jalankan data contoh.
-=======
->>>>>>> 6a26c203822ee96694bb4b4a8523fd94848d0fc1
