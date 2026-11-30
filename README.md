@@ -1,5 +1,6 @@
 # HaloDek
 
+<<<<<<< HEAD
 Aplikasi pelaporan kendala PT Petrokopindo Cipta Selaras. Laravel 10, tanpa npm/Node.
 
 ## Kebutuhan
@@ -8,6 +9,12 @@ Aplikasi pelaporan kendala PT Petrokopindo Cipta Selaras. Laravel 10, tanpa npm/
 
 ## Instalasi
 
+=======
+Aplikasi pelaporan kendala PT Petrokopindo Cipta Selaras.
+
+## Instalasi
+
+>>>>>>> 6a26c203822ee96694bb4b4a8523fd94848d0fc1
 1. Salin folder proyek, misalnya ke `D:\halodek`, lalu buka Terminal Laragon di folder itu:
    ```bash
    composer install
@@ -61,6 +68,7 @@ php artisan optimize:clear
 ## WhatsApp (opsional)
 
 Atur di **Administrasi → WhatsApp** (token Fonnte, siapa menerima apa). Tidak perlu mengubah `.env`.
+<<<<<<< HEAD
 
 ## Memasang di IIS (Windows Server)
 
@@ -118,3 +126,5 @@ Dibutuhkan agar tombol **Pasang Aplikasi** bisa sekali klik. Tanpa HTTPS aplikas
 ## Server sungguhan
 
 `.env`: `APP_ENV=production`, `APP_DEBUG=false`. Jangan commit `.env` dan jangan jalankan data contoh.
+=======
+>>>>>>> 6a26c203822ee96694bb4b4a8523fd94848d0fc1
