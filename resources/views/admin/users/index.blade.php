@@ -42,7 +42,7 @@
                     <td><div class="actions">
                         <button class="btn btn-secondary btn-sm btn-icon" aria-label="Ubah" data-modal-open="user-modal" data-title="Ubah Pengguna" data-action="{{ route('admin.users.update', $u) }}"
                                 data-fill="{{ json_encode(['nik' => $u->nik, 'name' => $u->name, 'phone' => $u->phone, 'division_id' => $u->division_id, 'department_id' => $u->department_id, 'position_id' => $u->position_id, 'role' => $u->role, 'team_id' => $u->team_id, 'is_active' => $u->is_active]) }}"><x-icon name="edit" :size="15" /></button>
-                        <form method="POST" action="{{ route('admin.users.reset-password', $u) }}" data-confirm="Atur ulang password {{ $u->name }}? Password sementara akan ditampilkan sekali dan wajib diganti saat ia masuk berikutnya." data-confirm-title="Reset password" data-confirm-ok="Reset" data-confirm-tone="primary">@csrf
+                        <form method="POST" action="{{ route('admin.users.reset-password', $u) }}" data-confirm="Atur ulang password {{ $u->name }} menjadi NIK-nya? Password wajib diganti saat ia masuk berikutnya." data-confirm-title="Reset password" data-confirm-ok="Reset" data-confirm-tone="primary">@csrf
                             <button class="btn btn-secondary btn-sm btn-icon" aria-label="Reset password" title="Reset password"><x-icon name="key" :size="15" /></button></form>
                         @if ($u->id !== auth()->id())
                             <form method="POST" action="{{ route('admin.users.toggle', $u) }}" data-confirm="{{ $u->is_active ? 'Nonaktifkan' : 'Aktifkan' }} akun {{ $u->name }}?" data-confirm-title="{{ $u->is_active ? 'Nonaktifkan' : 'Aktifkan' }} akun" data-confirm-ok="Ya" data-confirm-tone="primary">@csrf @method('PATCH')
@@ -104,7 +104,7 @@
                     @error('team_id')<span class="error">{{ $message }}</span>@enderror
                 </div>
                 <label class="check" data-show-on-edit hidden><input type="hidden" name="is_active" value="0"><input type="checkbox" name="is_active" value="1" checked> Akun aktif (bisa masuk)</label>
-                <p class="hint" data-hide-on-edit style="margin:0">Karyawan masuk cukup dengan NIK. Peran lain mendapat password sementara yang ditampilkan sekali setelah disimpan.</p>
+                <p class="hint" data-hide-on-edit style="margin:0">Karyawan masuk cukup dengan NIK. Peran lain: password awal = NIK, wajib diganti saat masuk pertama.</p>
             </section>
         </div>
     </x-form-modal>

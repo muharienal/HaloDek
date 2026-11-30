@@ -149,8 +149,8 @@ class TeamController extends Controller
         $temp = null;
         $attrs = ['role' => $data['role'], 'team_id' => $team->id] + ($team->department_id ? ['department_id' => $team->department_id] : []);
         if ($user->isKaryawan()) {
-            // Karyawan yang dinaikkan jadi pengelola wajib punya password: buat sementara & acak.
-            $temp = User::temporaryPassword();
+            // Karyawan yang dinaikkan jadi pengelola wajib punya password: password awal = NIK.
+            $temp = (string) $user->nik;
             $attrs += ['password' => $temp, 'must_change_password' => true];
         }
         $user->update($attrs);

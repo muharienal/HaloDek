@@ -40,20 +40,16 @@ class SecurityTest extends TestCase
         $this->assertStringContainsString('nonce="'.$m[1].'"', $res->getContent());
     }
 
-    public function test_new_admin_gets_random_temporary_password_not_nik(): void
+    public function test_new_admin_initial_password_is_nik_and_must_be_changed(): void
     {
         $su = $this->user(User::ROLE_SUPERADMIN);
         $team = Team::where('slug', 'it')->first();
 
         $res = $this->actingAs($su)->post(route('admin.users.store'), ['nik' => '80001', 'name' => 'Staf Baru', 'role' => 'staf', 'team_id' => $team->id]);
-        $res->assertSessionHas('tempPassword');
+        $res->assertSessionHas('tempPassword', ['name' => 'Staf Baru', 'nik' => '80001', 'password' => '80001']);
 
-        $temp = session('tempPassword')['password'];
         $user = User::where('nik', '80001')->first();
-        $this->assertNotSame('80001', $temp);
-        $this->assertGreaterThanOrEqual(12, strlen($temp));
-        $this->assertTrue(Hash::check($temp, $user->password));
-        $this->assertFalse(Hash::check('80001', $user->password));
+        $this->assertTrue(Hash::check('80001', $user->password));
         $this->assertTrue($user->must_change_password);
     }
 
@@ -65,15 +61,15 @@ class SecurityTest extends TestCase
         $this->assertFalse(Hash::check('80002', User::where('nik', '80002')->first()->password));
     }
 
-    public function test_reset_password_gives_random_value_and_rejects_karyawan(): void
+    public function test_reset_password_sets_nik_and_rejects_karyawan(): void
     {
         $su = $this->user(User::ROLE_SUPERADMIN);
         $staf = $this->user(User::ROLE_STAF, 'it', ['password' => 'LamaAman123']);
         $emp = $this->user();
 
-        $this->actingAs($su)->post(route('admin.users.reset-password', $staf))->assertSessionHas('tempPassword');
+        $this->actingAs($su)->post(route('admin.users.reset-password', $staf))->assertSessionHas('tempPassword', ['name' => $staf->name, 'nik' => $staf->nik, 'password' => (string) $staf->nik]);
         $this->assertFalse(Hash::check('LamaAman123', $staf->fresh()->password));
-        $this->assertFalse(Hash::check($staf->nik, $staf->fresh()->password));
+        $this->assertTrue(Hash::check($staf->nik, $staf->fresh()->password) && $staf->fresh()->must_change_password);
 
         $this->actingAs($su)->post(route('admin.users.reset-password', $emp))->assertSessionHas('error');
     }

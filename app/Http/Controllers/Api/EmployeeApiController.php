@@ -24,8 +24,8 @@ class EmployeeApiController extends Controller
     public function index(): JsonResponse
     {
         $rows = User::orderBy('nik')
-            ->with('division:id,name')
-            ->get(['nik', 'name', 'role', 'division_id', 'department', 'position', 'phone', 'is_active'])
+            ->with(['division:id,name', 'team:id,slug'])
+            ->get(['nik', 'name', 'role', 'team_id', 'division_id', 'department', 'position', 'phone', 'is_active'])
             ->map(fn (User $u) => [
                 'nik' => $u->nik,
                 'name' => $u->name,
@@ -33,7 +33,8 @@ class EmployeeApiController extends Controller
                 'department' => $u->department,
                 'position' => $u->position,
                 'phone' => $u->phone,
-                'role' => $u->role, // peran di HaloDek (informasi saja; akses Inventaris diatur di Inventaris)
+                'role' => $u->role, // peran di HaloDek; Inventaris memberi akses dengan peran yang sama
+                'team' => $u->team?->slug, // regu (slug) = kode regu kelolaan di Inventaris
                 'active' => (bool) $u->is_active,
             ]);
 

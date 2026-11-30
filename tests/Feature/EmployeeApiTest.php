@@ -33,7 +33,8 @@ class EmployeeApiTest extends TestCase
         $res = $this->getJson('/api/v1/employees', $this->auth())->assertOk()->assertJsonPath('count', 3)
             ->assertJsonFragment(['nik' => '12345', 'name' => 'Rina Kartika', 'department' => 'Keuangan', 'role' => 'karyawan', 'active' => true])
             ->assertJsonFragment(['nik' => '12346', 'active' => false])
-            ->assertJsonFragment(['nik' => '00009', 'role' => 'staf']);
+            ->assertJsonFragment(['nik' => '00009', 'role' => 'staf', 'team' => 'it'])
+            ->assertJsonFragment(['nik' => '12345', 'team' => null]);
         $this->assertArrayNotHasKey('password', $res->json('data.0'));
         $this->getJson('/api/v1/ping', $this->auth())->assertOk()->assertJsonPath('ok', true);
     }

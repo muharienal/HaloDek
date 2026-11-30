@@ -63,7 +63,7 @@ class UserController extends Controller
     {
         $data = $this->validated($request);
         $needsPassword = $data['role'] !== User::ROLE_KARYAWAN;
-        $temp = $needsPassword ? User::temporaryPassword() : null;
+        $temp = $needsPassword ? (string) $data['nik'] : null; // password awal = NIK
 
         $user = User::create($data + [
             'password' => $temp ?? User::unusablePassword(), // di-hash otomatis lewat cast
@@ -100,11 +100,11 @@ class UserController extends Controller
             return back()->with('error', $msg);
         }
 
-        // Naik dari Karyawan ke pengelola: wajib punya password sementara acak.
+        // Naik dari Karyawan ke pengelola: password awal = NIK, wajib diganti saat masuk pertama.
         // Turun jadi Karyawan: password lama dibuang agar tidak bisa dipakai lagi.
         $temp = null;
         if ($user->isKaryawan() && $data['role'] !== User::ROLE_KARYAWAN) {
-            $temp = User::temporaryPassword();
+            $temp = (string) ($data['nik'] ?? $user->nik);
             $data['password'] = $temp;
             $data['must_change_password'] = true;
         } elseif (! $user->isKaryawan() && $data['role'] === User::ROLE_KARYAWAN) {
@@ -122,14 +122,14 @@ class UserController extends Controller
         return $temp ? $response->with('tempPassword', ['name' => $user->name, 'nik' => $user->nik, 'password' => $temp]) : $response;
     }
 
-    /** Atur ulang password pengelola menjadi password sementara acak (ditampilkan sekali). */
+    /** Atur ulang password pengelola menjadi NIK-nya; wajib diganti saat masuk berikutnya. */
     public function resetPassword(User $user): RedirectResponse
     {
         if ($user->isKaryawan()) {
             return back()->with('error', 'Karyawan masuk cukup dengan NIK, tidak memakai password.');
         }
 
-        $temp = User::temporaryPassword();
+        $temp = (string) $user->nik;
         $user->update(['password' => $temp, 'must_change_password' => true]);
         Audit::log('user.reset_password', "Mereset password {$user->name} ({$user->nik}).", $user);
 
@@ -273,8 +273,8 @@ class UserController extends Controller
                 'department_id' => $bidang?->id,
                 'position_id' => $jabatan?->id,
                 'team_id' => in_array($v['role'], User::TEAM_ROLES, true) ? $team->id : null,
-                // Password acak tak diketahui; pengelola mendapat password sementara lewat "Atur ulang password".
-                'password' => User::unusablePassword(),
+                // Pengelola: password awal = NIK (wajib diganti). Karyawan masuk cukup dengan NIK.
+                'password' => $v['role'] !== User::ROLE_KARYAWAN ? (string) $v['nik'] : User::unusablePassword(),
                 'must_change_password' => $v['role'] !== User::ROLE_KARYAWAN,
                 'is_active' => true,
             ]);
@@ -289,7 +289,7 @@ class UserController extends Controller
         $response = $this->importResponse($result, 'admin.users.index', 'pengguna');
 
         return $admins > 0
-            ? $response->with('warning', "{$admins} akun pengelola dibuat tanpa password yang diketahui. Buka tiap akun lalu pilih \"Atur ulang password\" untuk mendapatkan password sementara.")
+            ? $response->with('warning', "{$admins} akun pengelola dibuat dengan password awal = NIK masing-masing, wajib diganti saat masuk pertama.")
             : $response;
     }
 
