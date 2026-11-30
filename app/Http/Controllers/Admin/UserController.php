@@ -197,7 +197,7 @@ class UserController extends Controller
         $j = Position::ordered()->first();
         $ex = [$b?->division?->name ?? 'SDM, Umum & K3', $b?->name ?? 'Umum & IT', $j?->name ?? 'Staf'];
 
-        return Csv::download('template-import-pengguna.csv', ['nik', 'name', 'role', 'phone', 'divisi', 'bidang', 'jabatan', 'regu'], [
+        return Csv::download('template-import-pengguna.csv', ['nik', 'nama', 'peran', 'no_wa', 'divisi', 'bidang', 'jabatan', 'regu'], [
             ['00010', 'Andi Wijaya', 'karyawan', '08123456789', ...$ex, ''],
             ['00012', 'Joko Susilo', 'staf', '', ...$ex, 'keamanan'],
         ]);
@@ -211,7 +211,7 @@ class UserController extends Controller
             }
         })();
 
-        return Csv::download('pengguna-halodek-'.now()->format('Ymd').'.csv', ['nik', 'name', 'role', 'phone', 'divisi', 'bidang', 'jabatan', 'regu', 'status'], $rows);
+        return Csv::download('pengguna-halodek-'.now()->format('Ymd').'.csv', ['nik', 'nama', 'peran', 'no_wa', 'divisi', 'bidang', 'jabatan', 'regu', 'status'], $rows);
     }
 
     public function import(Request $request)
@@ -224,11 +224,12 @@ class UserController extends Controller
         $jabs = $lower(Position::all());
 
         $admins = 0;
-        $result = $this->runImport($request, ['nik', 'name'], function (array $d) use ($teams, $roles, $divs, $bids, $jabs, &$admins) {
-            $d['role'] = ($d['role'] ?? '') ?: 'karyawan';
-            // Kolom lama "department"/"position" tetap diterima sebagai bidang/jabatan.
-            $d['bidang'] = ($d['bidang'] ?? '') !== '' ? $d['bidang'] : ($d['department'] ?? '');
-            $d['jabatan'] = ($d['jabatan'] ?? '') !== '' ? $d['jabatan'] : ($d['position'] ?? '');
+        // Judul kolom berbahasa Indonesia (sama dengan Inventaris); kolom lama berbahasa Inggris tetap diterima.
+        $aliases = ['name' => 'nama', 'role' => 'peran', 'phone' => 'no_wa', 'department' => 'bidang', 'position' => 'jabatan', 'team' => 'regu'];
+        $result = $this->runImport($request, ['nik', 'nama'], function (array $d) use ($teams, $roles, $divs, $bids, $jabs, &$admins) {
+            $d['name'] = $d['nama'] ?? '';
+            $d['phone'] = $d['no_wa'] ?? '';
+            $d['role'] = ($d['peran'] ?? '') ?: 'karyawan';
             $pick = function ($list, string $col, string $label) use ($d) {
                 $name = trim((string) ($d[$col] ?? ''));
                 if ($name === '') {
@@ -281,7 +282,7 @@ class UserController extends Controller
             if ($v['role'] !== User::ROLE_KARYAWAN) {
                 $admins++;
             }
-        });
+        }, $aliases);
 
         Audit::log('user.import', "Impor pengguna: {$result['ok']} berhasil.");
 

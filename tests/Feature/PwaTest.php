@@ -48,4 +48,19 @@ class PwaTest extends TestCase
         $this->post('/login', ['nik' => $u->nik]);
         $this->get($home)->assertSee('data-pwa-auto', false);
     }
+
+    public function test_login_wording_and_compact_install_button(): void
+    {
+        $this->get(route('login'))->assertSee('Bidang Umum &amp; IT', false)->assertDontSee('Umum dan IT');
+        $this->assertStringContainsString('.topnav .app-chip-t { display: none; }', file_get_contents(public_path('css/halodek.css')));
+    }
+
+    public function test_empty_checkbox_cell_only_hidden_in_card_layout(): void
+    {
+        // Sel centang kosong (laporan selesai/batal) hanya disembunyikan di tampilan kartu HP; di tabel desktop harus tetap ada agar kolom sejajar.
+        $css = file_get_contents(public_path('css/halodek.css'));
+        $global = preg_replace('/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/', '', $css);
+        $this->assertStringNotContainsString('td.bulk-col:empty', $global);
+        $this->assertMatchesRegularExpression('/@media \(max-width: 760px\) \{[^@]*td\.bulk-col:empty \{ display: none; \}/', $css);
+    }
 }

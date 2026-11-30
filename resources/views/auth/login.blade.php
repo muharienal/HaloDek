@@ -22,7 +22,7 @@
             <img class="auth-name" src="{{ asset('images/halodek-wordmark-white.svg') }}" alt="{{ config('halodek.name') }}">
         </div>
         <h1 class="auth-title">Satu pintu untuk semua kendala kerja Anda.</h1>
-        <p class="auth-desc">Layanan pelaporan terpadu Bidang Umum dan IT. Sampaikan kendala Anda, pantau progresnya, sampai tuntas.</p>
+        <p class="auth-desc">Layanan pelaporan terpadu Bidang Umum &amp; IT. Sampaikan kendala Anda, pantau progresnya, sampai tuntas.</p>
     </aside>
 
     <main class="auth-panel">

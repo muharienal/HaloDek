@@ -72,7 +72,7 @@
     @else
         <div class="table-wrap mt-4">
             <table class="table report-table">
-                <thead><tr><th class="bulk-col">@if (auth()->user()->canAct())<input type="checkbox" class="bulk-check" data-bulk-all aria-label="Pilih semua laporan aktif di halaman ini">@endif</th><th>Laporan</th><th>Pelapor</th><th>Regu / Kategori</th><th>Prioritas</th><th>Status</th><th>Penanggung Jawab</th><th></th></tr></thead>
+                <thead><tr><th class="bulk-col">@if (auth()->user()->canAct())<input type="checkbox" class="bulk-check" data-bulk-all aria-label="Pilih semua laporan aktif di halaman ini">@endif</th><th>Laporan</th><th>Pelapor</th><th>Regu / Kategori</th><th>Prioritas</th><th>Status</th><th>Penanggung jawab</th><th></th></tr></thead>
                 <tbody>
                 @foreach ($reports as $r)
                     <tr>

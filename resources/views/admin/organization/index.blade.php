@@ -119,8 +119,8 @@
 @push('modals')
     <x-form-modal id="org-divisi" create-title="Tambah Divisi" edit-title="Ubah Divisi" :action="route('admin.org.store', 'divisi')">
         <div style="display:grid;gap:16px">
-            <x-input name="name" label="Nama divisi" required maxlength="100" placeholder="Mis. SDM, Umum & K3" />
-            <x-input name="sort_order" label="Urutan" type="number" min="0" max="9999" hint="Angka kecil tampil lebih dulu di daftar pilihan." />
+            <x-input name="name" id="div-name" label="Nama divisi" required maxlength="100" placeholder="Mis. SDM, Umum & K3" />
+            <x-input name="sort_order" id="div-sort" label="Urutan" type="number" min="0" max="9999" hint="Angka kecil tampil lebih dulu di daftar pilihan." />
         </div>
     </x-form-modal>
     <x-form-modal id="org-bidang" create-title="Tambah Bidang" edit-title="Ubah Bidang" :action="route('admin.org.store', 'bidang')">
@@ -129,15 +129,15 @@
                 <option value="">- Pilih divisi -</option>
                 @foreach ($divisions as $d)<option value="{{ $d->id }}">{{ $d->name }}</option>@endforeach
             </x-select>
-            <x-input name="name" label="Nama bidang" required maxlength="100" placeholder="Mis. Umum & IT" />
-            <x-input name="sort_order" label="Urutan" type="number" min="0" max="9999" hint="Angka kecil tampil lebih dulu di daftar pilihan." />
+            <x-input name="name" id="bid-name" label="Nama bidang" required maxlength="100" placeholder="Mis. Umum & IT" />
+            <x-input name="sort_order" id="bid-sort" label="Urutan" type="number" min="0" max="9999" hint="Angka kecil tampil lebih dulu di daftar pilihan." />
             <p class="hint" style="margin:0">Regu dimasukkan ke bidang dari halaman <a href="{{ route('admin.teams.index') }}">Regu</a> › Ubah Regu.</p>
         </div>
     </x-form-modal>
     <x-form-modal id="org-jabatan" create-title="Tambah Jabatan" edit-title="Ubah Jabatan" :action="route('admin.org.store', 'jabatan')">
         <div style="display:grid;gap:16px">
-            <x-input name="name" label="Nama jabatan" required maxlength="100" placeholder="Mis. Kepala Regu IT" />
-            <x-input name="sort_order" label="Urutan" type="number" min="0" max="9999" hint="Angka kecil tampil lebih dulu di daftar pilihan." />
+            <x-input name="name" id="jab-name" label="Nama jabatan" required maxlength="100" placeholder="Mis. Kepala Regu IT" />
+            <x-input name="sort_order" id="jab-sort" label="Urutan" type="number" min="0" max="9999" hint="Angka kecil tampil lebih dulu di daftar pilihan." />
         </div>
     </x-form-modal>
     <x-form-modal id="org-peran" create-title="Ubah Peran" edit-title="Ubah Peran" :action="route('admin.org.index')">

@@ -84,9 +84,8 @@ class WorkHours
         if ($minutes < 60) {
             return 'kurang dari 1 jam kerja';
         }
-        $h = round($minutes / 60, 1);
-
-        return ($h == (int) $h ? (int) $h : $h).' jam kerja';
+        // Desimal Indonesia: "8,9 jam kerja" (bukan "8.9").
+        return Num::dec(round($minutes / 60, 1)).' jam kerja';
     }
 
     /** Teks singkat untuk tampilan, mis. "Sen-Jum 07.00-16.00". */

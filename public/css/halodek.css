@@ -639,10 +639,14 @@ body.has-bulk main { padding-bottom: 120px; }
   .bulk-bar { bottom: 96px; }
   .bulk-bar .select, .bulk-bar .input { flex: 1 1 100%; }
   .bulk-bar .btn { flex: 1 1 auto; justify-content: center; }
+}
+/* Tampilan kartu (lebar <= 760px, sama dengan aturan tabel -> kartu): baris tanpa kotak centang tidak menyisakan ruang kosong.
+   Di tampilan tabel sel tetap ada agar kolom sejajar. */
+@media (max-width: 760px) {
   .table td.bulk-col { display: flex; justify-content: flex-start; }
   .table td.bulk-col::before { content: none !important; }
+  .table td.bulk-col:empty { display: none; }
 }
-.table td.bulk-col:empty { display: none; }
 
 /* ===== Detail laporan: bilah status + aksi utama ===== */
 /* Kepala detail laporan: navigasi | panel (keterangan di kiri, tombol tindakan di kanan). */
@@ -820,7 +824,11 @@ input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; margin:
 .pwa-inline { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--pwa-soft); }
 .pwa-inline img { flex: none; border-radius: 10px; }
 .pwa-inline .grow { display: grid; gap: 2px; min-width: 0; }
-@media (max-width: 720px) { .app-chip-t { display: none; } .app-chip { width: 38px; padding: 0; justify-content: center; } }
-@media (max-width: 380px) { .topnav-actions { gap: 2px; } .topnav-actions .icon-btn { width: 34px; } .app-chip, .wa-chip { width: 34px; height: 34px; } .topnav { padding-left: 12px; padding-right: 8px; } }
+/* Header HaloDek padat (menu + Ajukan Laporan): tombol pasang cukup ikon (keterangan lewat tooltip), sejajar dengan ikon cari/notifikasi. */
+.topnav .app-chip-t { display: none; }
+.topnav .app-chip { width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 12px; }
+@media (max-width: 1180px) { .topnav-actions { gap: 8px; } .wa-chip-t { display: none; } .wa-chip { width: 38px; padding: 0; justify-content: center; } .wa-chip .wa-dot { position: absolute; top: 5px; right: 5px; } }
+@media (max-width: 380px) { .topnav-actions { gap: 2px; } .topnav-actions .icon-btn { width: 34px; } .topnav .app-chip, .wa-chip { width: 34px; height: 34px; } .topnav { padding-left: 12px; padding-right: 8px; } }
 .pwa-note { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: #FFF4D6; border: 1px solid #F2C46D; color: #7A4300; font-size: 13.5px; line-height: 1.5; }
 .pwa-admin { display: block; margin-top: 4px; font-weight: 700; }
+@media (min-width: 1024px) and (max-width: 1180px) { .topnav .lockup-name { display: none; } .topnav-links { margin-left: 4px; } .nav-link { padding: 10px 10px; } }

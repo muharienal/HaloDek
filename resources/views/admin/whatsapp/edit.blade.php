@@ -40,14 +40,15 @@
             </div>
         </div>
         <form method="POST" action="{{ route('admin.status.wa-test') }}" class="wa-device-col">@csrf
-            <label class="label" for="wa-test-to">Kirim pesan uji ke</label>
             @if ($canTest)
+            <label class="label" for="wa-test-to">Kirim pesan uji ke</label>
                 <div class="wa-inline">
                     <input type="tel" id="wa-test-to" name="to" class="input input-sm" inputmode="tel" maxlength="20" required
                            value="{{ old('to', $testNumber ? \App\Support\Phone::pretty($testNumber) : '') }}" placeholder="0812-3456-7890">
                     <button class="btn btn-secondary btn-sm btn-h40"><x-icon name="chat" :size="15" /> Kirim</button>
                 </div>
             @else
+                <span class="label">Kirim pesan uji</span>
                 <p class="wa-device-note muted">Aktifkan WhatsApp (Aktif atau Mode uji) lalu simpan, baru pesan uji bisa dikirim.</p>
             @endif
         </form>

@@ -108,7 +108,7 @@
             </section>
         </div>
     </x-form-modal>
-    <x-import-modal :action="route('admin.users.import')" :template="route('admin.users.template')" title="Impor Pengguna dari CSV" columns="nik, name, role, phone, divisi, bidang, jabatan, regu" />
+    <x-import-modal :action="route('admin.users.import')" :template="route('admin.users.template')" title="Impor Pengguna dari CSV" columns="nik, nama, peran, no_wa, divisi, bidang, jabatan, regu" />
 @endpush
 
 @push('scripts')

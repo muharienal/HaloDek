@@ -227,7 +227,7 @@ class ReportController extends Controller
 
         $this->reports->claim($report, $request->user());
 
-        return back()->with('success', 'Laporan Anda ambil dan mulai diproses.');
+        return back()->with('success', 'Laporan sudah Anda ambil dan mulai diproses.');
     }
 
     /** Lepas tugas: laporan kembali ke antrean regu. */
@@ -333,7 +333,7 @@ class ReportController extends Controller
         $query = $this->query($request)->with(['team', 'category', 'assignee'])->latest();
 
         $rows = [array_map(fn ($h) => ['v' => $h, 's' => 'head'], [
-            'No. Laporan', 'Dibuat', 'Regu', 'Kategori', 'Judul', 'Pelapor', 'Lokasi', 'Kode Barang',
+            'No. Laporan', 'Dibuat', 'Regu', 'Kategori', 'Deskripsi', 'Pelapor', 'Lokasi', 'Kode Barang',
             'Prioritas', 'Status', 'Penanggung Jawab', 'Respons Pertama', 'Selesai', 'Durasi (jam kerja)', 'Dibuka Ulang', 'Catatan Penanganan',
         ])];
         foreach ($query->cursor() as $r) {
@@ -342,7 +342,7 @@ class ReportController extends Controller
                 $r->created_at->format('Y-m-d H:i'),
                 $r->team->name ?? '',
                 $r->categoryDisplayName(),
-                $r->title,
+                $r->description, // isi laporan dari pelapor (judul sudah tidak dipakai)
                 $r->reporter_name,
                 $r->location_name ?? '',
                 $r->asset_code ?? '',

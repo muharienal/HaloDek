@@ -129,4 +129,33 @@ class OrganizationTest extends TestCase
         $this->assertSame(['Umum & IT', 'Staf IT', $div->id], [$andi->department, $andi->position, $andi->division_id]);
         $this->assertNull(User::where('nik', '8002')->first(), 'bidang yang belum terdaftar ditolak');
     }
+
+    public function test_csv_uses_indonesian_headers_and_still_accepts_old_ones(): void
+    {
+        $this->assertStringStartsWith("\u{FEFF}nik,nama,peran,no_wa,divisi,bidang,jabatan,regu", $this->actingAs($this->super)->get(route('admin.users.template'))->streamedContent());
+        $this->assertStringContainsString('nik,nama,peran,no_wa,divisi,bidang,jabatan,regu,status', $this->actingAs($this->super)->get(route('admin.users.export'))->streamedContent());
+
+        $new = "nik,nama,peran,no_wa,divisi,bidang,jabatan,regu\n9001,Citra,karyawan,08123456789,,,,\n";
+        $old = "nik,name,role,phone\n9002,Dodi,karyawan,0812 2222 3333\n";
+        foreach (['n.csv' => $new, 'o.csv' => $old] as $name => $csv) {
+            $this->actingAs($this->super)->post(route('admin.users.import'), ['file' => UploadedFile::fake()->createWithContent($name, $csv)])->assertSessionHas('success');
+        }
+        $this->assertSame(['Citra', '628123456789'], [User::where('nik', '9001')->value('name'), User::where('nik', '9001')->value('phone')]);
+        $this->assertSame('Dodi', User::where('nik', '9002')->value('name'));
+    }
+
+    public function test_admin_pages_have_unique_ids(): void
+    {
+        $this->seedTeams();
+        $it = \App\Models\Team::where('slug', 'it')->first();
+        foreach ([route('admin.org.index'), route('admin.teams.show', $it), route('admin.wa.edit')] as $url) {
+            $html = $this->actingAs($this->super)->get($url)->assertOk()->getContent();
+            preg_match_all('/\sid="([^"]+)"/', $html, $m);
+            $this->assertSame([], array_keys(array_filter(array_count_values($m[1]), fn ($n) => $n > 1)), "id ganda di {$url}");
+            preg_match_all('/<label[^>]*\sfor="([^"]+)"/', $html, $f);
+            foreach ($f[1] as $for) {
+                $this->assertContains($for, $m[1], "label for=\"{$for}\" tanpa kolom di {$url}");
+            }
+        }
+    }
 }

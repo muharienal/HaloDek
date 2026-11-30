@@ -131,8 +131,8 @@
                         </x-select>
                         <x-textarea name="follow_up_note" label="Catatan untuk pelapor" rows="3" maxlength="3000" counter :value="old('follow_up_note')" hint="Wajib saat mengubah ke Selesai atau Ditolak." />
                         <div class="field">
-                            <span class="label">Foto hasil pekerjaan (opsional)</span>
-                            <input type="file" class="input" name="files[]" multiple accept="image/jpeg,image/png,image/webp" data-file-input data-max-files="{{ config('halodek.attachments.max_files') }}" data-max-kb="{{ config('halodek.attachments.max_kb') }}" data-file-error="u-err">
+                            <label class="label" for="u-files">Foto hasil pekerjaan (opsional)</label>
+                            <input type="file" class="input" id="u-files" name="files[]" multiple accept="image/jpeg,image/png,image/webp" data-file-input data-max-files="{{ config('halodek.attachments.max_files') }}" data-max-kb="{{ config('halodek.attachments.max_kb') }}" data-file-error="u-err">
                             <p class="error" id="u-err" hidden></p>
                             @error('files.*')<span class="error">{{ $message }}</span>@enderror
                         </div>
@@ -180,7 +180,7 @@
             </div>
         @endif
 
-        @php $canTransfer = $otherTeams->isNotEmpty() && $me->can('assign', $report); $canMerge = $mergeTargets->isNotEmpty(); @endphp
+        @php $canTransfer = $report->isOpen() && $otherTeams->isNotEmpty() && $me->can('assign', $report); $canMerge = $mergeTargets->isNotEmpty(); @endphp
         @if ($canTransfer || $canMerge || $me->can('delete', $report))
         <div class="card">
             <div class="card-head"><h2>Tindakan lain</h2></div>
@@ -223,8 +223,8 @@
                             <x-textarea name="close_note" id="close-note-{{ $st }}" :label="$lbl" rows="4" maxlength="3000" required :placeholder="$ph" :value="old('status') === $st ? old('close_note') : null" />
                             @if ($st === 'selesai')
                                 <div class="field">
-                                    <span class="label">Foto hasil pekerjaan (opsional)</span>
-                                    <input type="file" class="input" name="files[]" multiple accept="image/jpeg,image/png,image/webp" data-file-input data-max-files="{{ config('halodek.attachments.max_files') }}" data-max-kb="{{ config('halodek.attachments.max_kb') }}" data-file-error="cs-err">
+                                    <label class="label" for="cs-files">Foto hasil pekerjaan (opsional)</label>
+                                    <input type="file" class="input" id="cs-files" name="files[]" multiple accept="image/jpeg,image/png,image/webp" data-file-input data-max-files="{{ config('halodek.attachments.max_files') }}" data-max-kb="{{ config('halodek.attachments.max_kb') }}" data-file-error="cs-err">
                                     <p class="error" id="cs-err" hidden></p>
                                 </div>
                             @endif

@@ -111,7 +111,7 @@
 @push('modals')
     <x-form-modal id="category-modal" create-title="Tambah Kategori" edit-title="Ubah Kategori" :action="route('admin.categories.store', $team)">
         <div style="display:grid;gap:16px">
-            <x-input name="name" label="Nama kategori" required maxlength="100" />
+            <x-input name="name" id="cat-name" label="Nama kategori" required maxlength="100" />
             <x-input name="keywords" label="Kata kunci pencarian" maxlength="255" placeholder="Mis. wifi, internet, jaringan, lambat" hint="Pisahkan dengan koma. Dipakai saat pelapor mengetik masalahnya di form lapor." />
             <x-input name="hint" label="Petunjuk isi deskripsi" maxlength="255" placeholder="Mis. Di lokasi mana? Semua perangkat terdampak atau hanya satu?" hint="Tampil sebagai contoh di kolom deskripsi saat kategori ini dipilih." />
             <label class="check"><input type="hidden" name="allow_custom" value="0"><input type="checkbox" name="allow_custom" value="1" @checked(old('allow_custom'))> Pelapor wajib menyebut kategori sendiri (untuk “Lainnya”)</label>

@@ -133,7 +133,7 @@ class HousekeepingTest extends TestCase
         $this->assertSame('kurang dari 1 jam kerja', WorkHours::human(0));
         $this->assertSame('kurang dari 1 jam kerja', WorkHours::human(59));
         $this->assertSame('1 jam kerja', WorkHours::human(60));
-        $this->assertSame('6.5 jam kerja', WorkHours::human(390));
+        $this->assertSame('6,5 jam kerja', WorkHours::human(390)); // desimal Indonesia
         $this->assertSame('-', WorkHours::human(null));
 
         Carbon::setTestNow('2026-11-16 09:00'); // Senin
@@ -162,5 +162,34 @@ class HousekeepingTest extends TestCase
         $this->actingAs($head)->get(route('admin.reports.show', $r))
             ->assertSee('>Rendah</option>', false)
             ->assertDontSee('Rendah - Bisa menunggu', false);
+    }
+
+    public function test_closed_report_hides_transfer_and_shows_comma_durations_and_file_labels(): void
+    {
+        $r = $this->reportWithPhoto();
+        $head = $this->user(User::ROLE_KEPALA_REGU, 'it');
+        $this->actingAs($head)->get(route('admin.reports.show', $r))->assertSee('Alihkan ke Regu Lain')
+            ->assertSee('<label class="label" for="u-files">', false)->assertSee('id="u-files"', false);
+
+        // Langsung di database agar durasi jam kerja tidak dihitung ulang dari waktu.
+        Report::whereKey($r->id)->update(['status' => 'selesai', 'first_response_at' => $r->created_at, 'resolved_at' => $r->created_at, 'resolve_work_minutes' => 534, 'respond_work_minutes' => 90]);
+        $r->refresh();
+        $this->actingAs($head)->get(route('admin.reports.show', $r))->assertDontSee('Alihkan ke Regu Lain')
+            ->assertSee('8,9 jam kerja')->assertSee('1,5 jam kerja')->assertDontSee('8.9 jam');
+        $this->actingAs($this->emp)->get(route('employee.reports.show', $r))->assertSee('8,9 jam kerja');
+    }
+
+    public function test_claim_message_and_export_contains_description(): void
+    {
+        $r = $this->reportWithPhoto();
+        $head = $this->user(User::ROLE_KEPALA_REGU, 'it');
+        $this->actingAs($head)->post(route('admin.reports.take', $r))->assertSessionHas('success', 'Laporan sudah Anda ambil dan mulai diproses.');
+
+        $file = $this->actingAs($head)->get(route('admin.reports.export', ['status' => 'semua']))->baseResponse->getFile();
+        $zip = new \ZipArchive();
+        $zip->open($file->getPathname());
+        $xml = $zip->getFromName('xl/worksheets/sheet1.xml').$zip->getFromName('xl/sharedStrings.xml');
+        $this->assertStringContainsString('Deskripsi', $xml);
+        $this->assertStringNotContainsString('>Judul<', $xml);
     }
 }

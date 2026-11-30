@@ -79,8 +79,8 @@
         <div class="topnav-actions">
             <a href="{{ route('employee.reports.create') }}" class="btn btn-cta btn-sm btn-new"><x-icon name="plus" :size="15" /> Ajukan Laporan</a>
 
-            <button type="button" class="app-chip" data-modal-open="pwa-modal" data-pwa-chip title="Pasang HaloDek di HP atau laptop">
-                <x-icon name="download" :size="15" /><span class="app-chip-t">Pasang Aplikasi</span>
+            <button type="button" class="app-chip" data-modal-open="pwa-modal" data-pwa-chip title="Pasang Aplikasi: buka HaloDek dari layar utama HP atau desktop laptop" aria-label="Pasang Aplikasi">
+                <x-icon name="download" :size="17" /><span class="app-chip-t">Pasang Aplikasi</span>
             </button>
             @if ($needsWa ?? false)
                 <button type="button" class="wa-chip" data-modal-open="wa-modal" title="Isi nomor WhatsApp untuk kabar laporan otomatis">

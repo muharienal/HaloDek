@@ -180,7 +180,7 @@ class MonthlyReport
             [['v' => 'Dibuat '.now()->translatedFormat('d F Y H:i').' WIB', 's' => 'bold']],
         ];
 
-        $perTeam = [[$h('Regu'), $h('Total'), $h('Aktif'), $h('Selesai'), $h('Ditolak/Dibatalkan'), $h('Rata-rata penyelesaian (jam kerja)'), $h('Rata-rata respons (jam kerja)'), $h('Tepat waktu (%)'), $h('Sudah beres (%)'), $h('Dibuka ulang'), $h('Kategori terbanyak')]];
+        $perTeam = [[$h('Regu'), $h('Total'), $h('Aktif'), $h('Selesai'), $h('Ditolak / Batal'), $h('Rata-rata penyelesaian (jam kerja)'), $h('Rata-rata respons (jam kerja)'), $h('Tepat waktu (%)'), $h('Sudah beres (%)'), $h('Dibuka ulang'), $h('Kategori terbanyak')]];
         $cats = [[$h('Regu'), $h('Kategori'), $h('Jumlah'), $h('Persen dari regu (%)')]];
         foreach ($d['teams'] as $t) {
             $top = $t['top'][0] ?? null;

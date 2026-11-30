@@ -18,9 +18,10 @@ trait HandlesCsvImport
     /**
      * @param  array<int,string>  $required  kolom wajib pada header
      * @param  callable(array<string,string>, int): void  $handler  melempar ValidationException bila baris tidak valid
+     * @param  array<string,string>  $aliases  nama kolom lama => nama kolom baru (file CSV lama tetap bisa diimpor)
      * @return array{ok:int, errors:array<int,string>, fatal:?string}
      */
-    protected function runImport(Request $request, array $required, callable $handler): array
+    protected function runImport(Request $request, array $required, callable $handler, array $aliases = []): array
     {
         $request->validate([
             'file' => ['required', 'file', 'mimes:csv,txt', 'max:2048'],
@@ -31,6 +32,21 @@ trait HandlesCsvImport
         ]);
 
         [$header, $rows] = Csv::read($request->file('file')->getRealPath());
+        if ($aliases) {
+            $rename = fn (string $k) => in_array($aliases[$k] ?? null, $header, true) ? $k : ($aliases[$k] ?? $k); // kolom baru menang bila keduanya ada
+            $header = array_values(array_unique(array_map($rename, $header)));
+            $rows = array_map(function ($row) use ($rename) {
+                $data = [];
+                foreach ($row['data'] as $k => $v) {
+                    $nk = $rename($k);
+                    if (! array_key_exists($nk, $data) || $data[$nk] === '') {
+                        $data[$nk] = $v;
+                    }
+                }
+
+                return ['line' => $row['line'], 'data' => $data];
+            }, $rows);
+        }
 
         $missing = array_diff($required, $header);
         if ($missing) {

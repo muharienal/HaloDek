@@ -51,7 +51,7 @@
 
     <h3 style="margin-top:20px">Per Regu</h3>
     <table class="pt">
-        <thead><tr><th>Regu</th><th>Total</th><th>Aktif</th><th>Selesai</th><th>Ditolak/Batal</th><th>Rata-rata selesai</th><th>Respons pertama</th><th>Tepat waktu</th><th>Sudah beres</th><th>Kategori terbanyak</th></tr></thead>
+        <thead><tr><th>Regu</th><th>Total</th><th>Aktif</th><th>Selesai</th><th>Ditolak / Batal</th><th>Rata-rata selesai</th><th>Respons pertama</th><th>Tepat waktu</th><th>Sudah beres</th><th>Kategori terbanyak</th></tr></thead>
         <tbody>
         @foreach ($d['teams'] as $t)
             <tr>
