@@ -8,7 +8,7 @@
    cp .env.example .env
    php artisan key:generate
    ```
-2. Buat database kosong `halodek` (HeidiSQL / phpMyAdmin).
+2. Buat database kosong `halodek`.
 3. Sesuaikan `.env` bila perlu (bawaan: user `root` tanpa password):
    ```
    APP_URL=http://IP-SERVER:8081
